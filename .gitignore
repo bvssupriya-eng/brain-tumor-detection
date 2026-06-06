@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+
+# Virtual environment
+venv/
+env/
+
+# Django
+*.log
+db.sqlite3
+/staticfiles
+
+# Uploads & Predictions
+uploads/
+pred/
+
+# Datasets
+Datasets/
+
+# OS
+.DS_Store
+Thumbs.db

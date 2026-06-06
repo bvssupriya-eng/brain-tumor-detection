@@ -1,0 +1,55 @@
+{% extends "import.html" %} 
+{% block content %}
+<script>
+    $(document).ready(function() {
+        $('#btn-predict').click(function () {
+            var form_data = new FormData();
+            form_data.append('file', $('#imageUpload')[0].files[0]);
+            form_data.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+            $(this).hide();
+            $('.loader').show();
+            
+            $.ajax({
+                type: 'POST',
+                url: '{% url "upload" %}',
+                data: form_data,
+                contentType: false,
+                cache: false,
+                processData: false,
+                async: true,
+                success: function (data) {
+                    $('.loader').hide();
+                    $('#result').fadeIn(600);
+                    $('#result').text(' Result:  ' + data.slice(2610).replaceAll('</h3></center></body></html>',''));
+                    console.log('Success!');
+                }
+            });
+        });
+    });
+</script>
+<center>
+<br><h2>Brain Tumor detection Using Deep Learning</h2><br>
+
+    <form action="{% url 'upload' %}" id="upload-file" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+         <input type="file" name="file" class="btn btn-success" id="imageUpload" accept=".png, .jpg, .jpeg">
+    </form>
+
+
+    <div class="image-section" style="display:none;">
+         <img id="imagePreview"  class="img-responsive" src="#" style="width:300px;height:300px;"/><br><br>
+         <div>
+            <button type="button" class="btn btn-info btn-lg " id="btn-predict">Predict!</button>
+         </div> 
+    </div>
+
+
+
+    <div class="loader" style="display:none;"></div>
+
+    <h3 id="result">
+        {{result}} 
+    </h3></center></body></html>
+{% endblock %}
+
